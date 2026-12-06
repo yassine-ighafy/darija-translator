@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>ma.example.translator</groupId>
+    <artifactId>darija-translator-service</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <packaging>war</packaging>
+
+    <properties>
+        <maven.compiler.source>21</maven.compiler.source>
+        <maven.compiler.target>21</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <jakarta.platform.version>10.0.0</jakarta.platform.version>
+    </properties>
+
+    <dependencies>
+        <!-- Jakarta EE API (JAX-RS, JSON-B, Security/Auth, etc.) -->
+        <dependency>
+            <groupId>jakarta.platform</groupId>
+            <artifactId>jakarta.jakartaee-api</artifactId>
+            <version>${jakarta.platform.version}</version>
+            <scope>provided</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <finalName>darija-translator</finalName>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-war-plugin</artifactId>
+                <version>3.4.0</version>
+            </plugin>
+        </plugins>
+    </build>
+</project>
+
+
+        <!--<packaging>war</packaging>: Kaygoul l-Maven bli l-projet ghadi yt-builda f format .war bach yt-deploya f application server (b7al WildFly)
+
+        <properties>: Kay7dded version dyal Java compiler (21) w l-encodage UTF-8 (mohim bzaf bach l-7orof l-3arabiya o l-Darija mayt-khrb9och).
+
+        <dependency>jakarta.jakartaee-api</dependency> b <scope>provided</scope>: Kay3tina les annotations o les interfaces dyal Jakarta EE f l-compilation, o provided kat3ni bli serveur howa li ghadi ywfrohm f runtime bla ma yt-copiaw dakh l-WAR.
+
+        <build><finalName>darija-translator</finalName>: Smiya dyal l-fichier .war li ghadi ykhroj (o ghaliban hiya l-context path f l-URL: /darija-translator/...).-->
