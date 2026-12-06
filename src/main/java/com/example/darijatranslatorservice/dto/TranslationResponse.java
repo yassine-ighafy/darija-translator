@@ -28,6 +28,22 @@ public class TranslationResponse {
         this.translatedText = translatedText;
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /*L-hadaf mn DTO: Jakarta EE (b JSON-B) kat-converti automatiquement l-JSON l objet Java (Deserialization) w l-objet Java l JSON (Serialization).
 
 public TranslationRequest() {} w public TranslationResponse() {}: Constructeur vide (par défaut) darori bzaf! Bla bih JSON-B may9drch y-créer l-objet mli yjih JSON mn l-client.

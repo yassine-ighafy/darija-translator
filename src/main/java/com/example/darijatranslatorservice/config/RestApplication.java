@@ -7,6 +7,27 @@ import jakarta.ws.rs.core.Application;
 public class RestApplication extends Application {
 }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /*package ma.example.translator.config;: Kay7dded l-blassa dyal had l-class dakh src/main/java bach tkon m-organisée.
 
 import jakarta.ws.rs.ApplicationPath; w import jakarta.ws.rs.core.Application;: Kan-importiw l-annotation @ApplicationPath w l-class l-asasiya Application mn Jakarta REST (jakarta.ws.rs).

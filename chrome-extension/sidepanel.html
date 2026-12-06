@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Darija AI Translator</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      margin: 0;
+      padding: 16px;
+      background: #f8fafc;
+      color: #0f172a;
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 18px;
+      color: #0d9488;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    textarea {
+      width: 100%;
+      box-sizing: border-box;
+      min-height: 100px;
+      padding: 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      resize: vertical;
+    }
+    .actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    button {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    #translateBtn {
+      background: #0d9488;
+      color: white;
+    }
+    #translateBtn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    #speakBtn {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+    .result-box {
+      margin-top: 16px;
+      padding: 12px;
+      background: white;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      min-height: 80px;
+      font-size: 16px;
+      line-height: 1.5;
+      direction: auto;
+    }
+    .status {
+      margin-top: 8px;
+      font-size: 12px;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <h2>🇲🇦 Darija AI Translator</h2>
+
+  <label for="sourceText">Source Text (Auto-pasted from selection):</label>
+  <textarea id="sourceText" placeholder="Select text on any page & right-click, or type here..."></textarea>
+
+  <div class="actions">
+    <button id="translateBtn">Translate to Darija</button>
+    <button id="speakBtn" title="Read Aloud">🔊 Listen</button>
+  </div>
+
+  <div class="status" id="statusMsg"></div>
+
+  <label style="margin-top: 16px;">Moroccan Darija Translation:</label>
+  <div class="result-box" id="resultBox">Translation will appear here...</div>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>

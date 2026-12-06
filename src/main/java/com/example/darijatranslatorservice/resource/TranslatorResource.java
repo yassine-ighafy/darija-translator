@@ -49,6 +49,8 @@ public class TranslatorResource {
 
 
 
+
+
 /*Chra7 dyal kola bloc f TranslatorResource.java:
 @Path("/translate"): Kay7dded l-chemin dyal had l-resource. M3a @ApplicationPath("/api") f RestApplication, l-endpoint kamel ghadi ykon: POST http://localhost:8080/darija-translator/api/translate.
 
