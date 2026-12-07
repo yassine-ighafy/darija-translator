@@ -35,7 +35,7 @@ public class GeminiTranslationService {
         String apiKey = resolveApiKey();
         if (apiKey == null || apiKey.isBlank()) {
             throw new IllegalStateException(
-                    "GEMINI_API_KEY man9osach. 7et variable d'environnement GEMINI_API_KEY ola system property gemini.api.key."
+                    "The GEMINI_API_KEY is missing. Please set the GEMINI_API_KEY environment variable or the gemini.api.key system property."
             );
         }
 
@@ -72,13 +72,13 @@ public class GeminiTranslationService {
 
             if (response.statusCode() < 200 || response.statusCode() >= 300) {
                 throw new RuntimeException(
-                        "Gemini API rj3at status " + response.statusCode() + ": " + response.body()
+                        "Gemini API return status " + response.statusCode() + ": " + response.body()
                 );
             }
 
             return extractTextFromResponse(response.body());
         } catch (IOException e) {
-            throw new RuntimeException("Mochkil f l-connexion m3a Gemini API", e);
+            throw new RuntimeException("ereur connexion avec Gemini API", e);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
             throw new RuntimeException("L-appel l Gemini API t-9ta3", e);
@@ -98,35 +98,25 @@ public class GeminiTranslationService {
             JsonObject root = reader.readObject();
             JsonArray candidates = root.getJsonArray("candidates");
             if (candidates == null || candidates.isEmpty()) {
-                throw new RuntimeException("Gemini ma rj3at 7ta candidate f l-jawab: " + responseBody);
+                throw new RuntimeException("Gemini did not return any candidates in the response: " + responseBody);
             }
 
             JsonObject content = candidates.getJsonObject(0).getJsonObject("content");
             if (content == null) {
-                throw new RuntimeException("L-jawab dyal Gemini ma fihch content: " + responseBody);
+                throw new RuntimeException("Gemini's response does not contain any content: " + responseBody);
             }
 
             JsonArray parts = content.getJsonArray("parts");
             if (parts == null || parts.isEmpty()) {
-                throw new RuntimeException("L-jawab dyal Gemini ma fihch parts: " + responseBody);
+                throw new RuntimeException("L-Gemini's response does not contain any parts . : " + responseBody);
             }
 
             String translated = parts.getJsonObject(0).getString("text", "").trim();
             if (translated.isEmpty()) {
-                throw new RuntimeException("L-tarjama rj3at khawiya.");
+                throw new RuntimeException("The translation returned an empty result.");
             }
             return translated;
         }
     }
 }
 
-
-
-/* Chra7 dyal kola bloc f GeminiTranslationService.java:
-@ApplicationScoped: Kaykhlli CDI (f Jakarta EE / WildFly) y-créer instance wa7da m-partagée f l-application o y-injectiha f TranslatorResource b @Inject.
-
-HttpClient w HttpRequest: Kay-sifto POST request b JSON l endpoint dyal Gemini, w kay-3tiw x-goog-api-key f l-header bch l-key matb9ach bayna f l-URL.
-
-        jakarta.json (Json.createObjectBuilder() w JsonReader): Kaybni l-body JSON dyal Gemini (systemInstruction + contents) w kay-parser l-jawab bach yjbed ghir candidates[0].content.parts[0].text bla ma n9ddo n7tajou bibliothèque externe dyal JSON.
-
-resolveApiKey(): Kay9lb lowel 3la variable d'environnement GEMINI_API_KEY (ola -Dgemini.api.key=...), bach l-API key matkonch m-hardcodia f l-code w mat-t-pushach l GitHub b l-ghalat.*/
