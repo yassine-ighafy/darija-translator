@@ -112,7 +112,7 @@ export default function App() {
         Keyboard.dismiss();
         const trimmed = text.trim();
         if (!trimmed) {
-            setTranslateError("3afak ktb chi texte 9bl ma t-trjmo.");
+            setTranslateError("Please enter some text before translating.");
             setTranslatedText("");
             return;
         }
