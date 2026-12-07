@@ -25,7 +25,7 @@ public class TranslatorResource {
     public Response translate(TranslationRequest request) {
         if (request == null || request.getText() == null || request.getText().isBlank()) {
             return Response.status(Response.Status.BAD_REQUEST)
-                    .entity(Map.of("error", "L-champ 'text' darori w maymknch ykon khawi."))
+                    .entity(Map.of("error", "The text field is required and cannot be empty".))
                     .build();
         }
 
@@ -47,22 +47,6 @@ public class TranslatorResource {
     }
 }
 
-
-
-
-
-/*Chra7 dyal kola bloc f TranslatorResource.java:
-@Path("/translate"): Kay7dded l-chemin dyal had l-resource. M3a @ApplicationPath("/api") f RestApplication, l-endpoint kamel ghadi ykon: POST http://localhost:8080/darija-translator/api/translate.
-
-@Consumes(MediaType.APPLICATION_JSON) w @Produces(MediaType.APPLICATION_JSON): Kaygolo bli had l-endpoint kay-sta9bel JSON w kay-rje3 JSON.
-
-@Inject private GeminiTranslationService translationService;: Kay-injecti l-instance dyal GeminiTranslationService li 9adnaha f l-étape li fatet.
-
-@POST + public Response translate(TranslationRequest request):
-
-Kay-vérifier wach request o text machi null ola khawin (isBlank()). Ila kan khawi kay-rje3 400 Bad Request.
-
-Kay-3ayet l translationService.translateToDarija(originalText) bach ytrjem l-Darija.
 
 Ila nj7at kay-rje3 200 OK m3a TranslationResponse ({"originalText": "...", "translatedText": "..."}).
 
