@@ -16,8 +16,8 @@ import java.util.Base64;
 @WebFilter("/api/*")
 public class BasicAuthFilter implements Filter {
 
-    private static final String VALID_USER = "darijaUser";
-    private static final String VALID_PASS = "darijaPass123";
+    private static final String VALID_USER = "IGH";
+    private static final String VALID_PASS = "123";
 
     @Override
     public void doFilter(ServletRequest req, ServletResponse res, FilterChain chain)
@@ -26,7 +26,6 @@ public class BasicAuthFilter implements Filter {
         HttpServletRequest request = (HttpServletRequest) req;
         HttpServletResponse response = (HttpServletResponse) res;
 
-        // N-khlliw OPTIONS ydoz (mohim l-Chrome Extension / CORS)
         if ("OPTIONS".equalsIgnoreCase(request.getMethod())) {
             chain.doFilter(req, res);
             return;
@@ -70,13 +69,3 @@ public class BasicAuthFilter implements Filter {
 }
 
 
-/*Chra7 dyal kola bloc f BasicAuthFilter.java:
-@WebFilter("/api/*"): Kay-3lem l-Servlet container bli ay request kat-mchi l /api/* khassha tdoz 3la had l-filter lowel.
-
-request.getHeader("Authorization"): Kay-jbed l-header li kay-sifto Postman / client mli kat-khtar Basic Auth.
-
-Base64.getDecoder().decode(...): Kay-fok username:password li m-codés b Base64 w kay-far9hom b :.
-
-chain.doFilter(req, res): Ila username o password s7a7, kay-khlli l-request ywssel l TranslatorResource o y-rje3 200 OK.
-
-sendUnauthorized(response): Ila ma kanch header ola ghalat, kay-9te3 l-request hna w kay-rje3 401 Unauthorized b JSON message w header WWW-Authenticate.*/
