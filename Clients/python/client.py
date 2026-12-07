@@ -17,7 +17,7 @@ def build_auth_header(username: str, password: str) -> str:
 
 
 def verify_credentials(username: str, password: str) -> None:
-    """Y-testi l-credentials b request léger; ila kan 401 kay-rje3 erreur dyal login."""
+    """It tests the credentials with a lightweight request; if it returns a 401 status, a login error is displayed."""
     payload = json.dumps({"text": "ping"}, ensure_ascii=False).encode("utf-8")
     req = urllib.request.Request(
         API_URL,
@@ -153,7 +153,7 @@ class DarijaTranslatorApp:
         pwd = self.pass_entry.get()
 
         if not user or not pwd:
-            messagebox.showwarning("Champs requis", "3afak dkhl Username w Password.")
+            messagebox.showwarning("Champs requis", "Please enter your username and password.")
             return
 
         self.login_btn.configure(state="disabled")
@@ -292,7 +292,7 @@ class DarijaTranslatorApp:
     def on_translate_click(self) -> None:
         source_text = self.input_box.get("1.0", tk.END).strip()
         if not source_text:
-            messagebox.showwarning("Champ vide", "3afak ktb chi texte 9bl ma t-trjmo.")
+            messagebox.showwarning("Champ vide", "Please enter some text before translating.")
             return
 
         self.translate_btn.configure(state="disabled")
