@@ -41,13 +41,9 @@ public class TranslatorResource {
                     .build();
         } catch (Exception e) {
             return Response.status(Response.Status.BAD_GATEWAY)
-                    .entity(Map.of("error", "Tra mochkile f l-tarjama: " + e.getMessage()))
+                    .entity(Map.of("error", "error in translation  " + e.getMessage()))
                     .build();
         }
     }
 }
 
-
-Ila nj7at kay-rje3 200 OK m3a TranslationResponse ({"originalText": "...", "translatedText": "..."}).
-
-Ila w9a3 chi mochkile f l-key (IllegalStateException) kay-rje3 500, wila w9a3 mochkile f l-appel dyal Gemini kay-rje3 502 Bad Gateway.*/
