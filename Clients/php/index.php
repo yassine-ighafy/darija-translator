@@ -54,7 +54,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && ($_POST["action"] ?? "") === "login
     $pass = $_POST["password"] ?? "";
 
     if ($user === "" || $pass === "") {
-        $authError = "3afak dkhl Username w Password.";
+        $authError = "Please enter your username and password.";
     } else {
         $check = sendTranslateRequest($apiUrl, $user, $pass, "ping");
         if ($check["raw"] === false) {
